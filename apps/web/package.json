@@ -14,7 +14,7 @@
   },
   "dependencies": {
     "@bufbuild/protobuf": "^2.17.0",
-    "@sentry/react": "^11.12.0",
+    "@sentry/react": "^11.19.0",
     "@trm/client-core": "workspace:*",
     "@trm/codec": "workspace:*",
     "@trm/engine": "workspace:*",
@@ -23,13 +23,13 @@
     "@trm/shared": "workspace:*",
     "canvas-confetti": "^1.9.4",
     "i18next": "^26.7.2",
-    "immer": "^11.2.10",
-    "lucide-react": "^1.72.0",
+    "immer": "^11.2.13",
+    "lucide-react": "^1.81.0",
     "polygon-clipping": "^0.15.7",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-i18next": "^18.0.3",
-    "react-zoom-pan-pinch": "^4.2.0",
+    "react-zoom-pan-pinch": "^4.4.0",
     "zustand": "^5.1.0"
   },
   "devDependencies": {
