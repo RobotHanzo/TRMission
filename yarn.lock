@@ -5897,7 +5897,7 @@ __metadata:
     "@types/react-native-web": "npm:^0"
     eslint: "npm:^10.15.0"
     expo: "npm:~57.0.34"
-    expo-apple-authentication: "npm:~57.0.1"
+    expo-apple-authentication: "npm:~58.0.3"
     expo-application: "npm:~57.0.2"
     expo-audio: "npm:~57.0.4"
     expo-auth-session: "npm:~58.0.20"
@@ -9468,14 +9468,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"expo-apple-authentication@npm:~57.0.1":
-  version: 57.0.1
-  resolution: "expo-apple-authentication@npm:57.0.1"
+"expo-apple-authentication@npm:~58.0.3":
+  version: 58.0.3
+  resolution: "expo-apple-authentication@npm:58.0.3"
   peerDependencies:
     expo: "*"
     react: "*"
     react-native: "*"
-  checksum: 10/7d0243c8741dde5ab83051bf221320d08be5462904584da38ae5bceec56cebd8b58606d9e10536593d75971d47d84988e3d502dd343d56e83139241d75331b4f
+  checksum: 10/f7fe6be4354ab573efae303182d8863b92fe7674e99900197aec4baeb381914d4bc7b0a1102f70aef206793230665be4f31fe4102317291bdd1fd14a332ebc87
   languageName: node
   linkType: hard
 
