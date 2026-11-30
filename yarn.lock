@@ -2469,17 +2469,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@formatjs/bigdecimal@npm:0.2.7":
-  version: 0.2.7
-  resolution: "@formatjs/bigdecimal@npm:0.2.7"
-  checksum: 10/e78fe804ed6805708b849fbd49006e981cfa736677bac29556f84bd6ca5271f848076f2f35de087197a559d434435bbfaecca2776563a5b46ecd6246bde7406d
-  languageName: node
-  linkType: hard
-
-"@formatjs/fast-memoize@npm:3.1.7":
-  version: 3.1.7
-  resolution: "@formatjs/fast-memoize@npm:3.1.7"
-  checksum: 10/2d7ead48684539764ecb8a52178719169186595e830d9d6941eff12bec1ae31e20642a9cfd197007c48a8cc7e965bf61445ffcccc0fd77281341271d00e7b8fb
+"@formatjs/bigdecimal@npm:0.2.12":
+  version: 0.2.12
+  resolution: "@formatjs/bigdecimal@npm:0.2.12"
+  checksum: 10/e602ee09b7adfe38cfe3a43fd374bf6f9aeb9aec806886fa1cebfafbd099cb99eb24449b3b75523b55a8a09b172a48599506b3c04cc47202df1a8a70078bfda3
   languageName: node
   linkType: hard
 
@@ -2507,22 +2500,22 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@formatjs/intl-localematcher@npm:0.10.0":
-  version: 0.10.0
-  resolution: "@formatjs/intl-localematcher@npm:0.10.0"
+"@formatjs/intl-localematcher@npm:0.10.3":
+  version: 0.10.3
+  resolution: "@formatjs/intl-localematcher@npm:0.10.3"
   dependencies:
-    "@formatjs/fast-memoize": "npm:3.1.7"
-  checksum: 10/f718a098a991a2e021f79b038453bf5c438d7c30a430fe73e5625737af0d849307c0123b1a0a6abb605e6ff27b2bf22b948f2cfc7935ed0d94263a6928020fbc
+    "@formatjs/fast-memoize": "npm:3.1.8"
+  checksum: 10/3af161f04e3fe554393929d17bd1f97ed244ce432a97265547da06a7e5752e0c6de423c5e8326f069a28db0e0507b46ab4130315d4739f39991664c22143d582
   languageName: node
   linkType: hard
 
-"@formatjs/intl-pluralrules@npm:^6.3.16":
-  version: 6.4.0
-  resolution: "@formatjs/intl-pluralrules@npm:6.4.0"
+"@formatjs/intl-pluralrules@npm:^7.1.2":
+  version: 7.1.2
+  resolution: "@formatjs/intl-pluralrules@npm:7.1.2"
   dependencies:
-    "@formatjs/bigdecimal": "npm:0.2.7"
-    "@formatjs/intl-localematcher": "npm:0.10.0"
-  checksum: 10/8516c07e2b5383153e751047c8d470ac9b92b508424d134181cbe178817be5ec85d8f82203a372fcf52d3473c86de1a275370cbd8a2c2910631ed660377f9234
+    "@formatjs/bigdecimal": "npm:0.2.12"
+    "@formatjs/intl-localematcher": "npm:0.10.3"
+  checksum: 10/224092782eb27de8215af6975f0a9864afb852bf4e1d1da05dbc6b70ec0e85c0e652dc7481a4763745897f4be48ec21d827a8dc103cbe341d5960af4dc0c4d68
   languageName: node
   linkType: hard
 
@@ -5870,7 +5863,7 @@ __metadata:
     "@expo/ngrok": "npm:^4.1.3"
     "@formatjs/intl-getcanonicallocales": "npm:^3.4.2"
     "@formatjs/intl-locale": "npm:^5.5.2"
-    "@formatjs/intl-pluralrules": "npm:^6.3.16"
+    "@formatjs/intl-pluralrules": "npm:^7.1.2"
     "@react-native-async-storage/async-storage": "npm:3.1.1"
     "@react-native-community/netinfo": "npm:12.0.1"
     "@react-native-google-signin/google-signin": "npm:^17.0.0"
