@@ -5908,7 +5908,7 @@ __metadata:
     expo-linear-gradient: "npm:~58.0.4"
     expo-linking: "npm:~57.0.7"
     expo-notifications: "npm:~57.0.13"
-    expo-screen-orientation: "npm:~57.0.2"
+    expo-screen-orientation: "npm:~58.0.4"
     expo-secure-store: "npm:~57.0.1"
     expo-splash-screen: "npm:~57.0.7"
     expo-sqlite: "npm:~57.0.1"
@@ -9762,13 +9762,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"expo-screen-orientation@npm:~57.0.2":
-  version: 57.0.2
-  resolution: "expo-screen-orientation@npm:57.0.2"
+"expo-screen-orientation@npm:~58.0.4":
+  version: 58.0.4
+  resolution: "expo-screen-orientation@npm:58.0.4"
   peerDependencies:
     expo: "*"
     react-native: "*"
-  checksum: 10/badadfa06cbef1631cca176441190bf6ac760cc469d06315cbc53619eeed0214498e41ddb1c29c297620b1952e50fa247b490677555c8ded7e2a70808f142c1c
+  checksum: 10/bc7f72f2e531068d4f84a1134d7db6f0621da2c942d29308cf39c8ecdfe5ada5bae81df22faab0c1377b8a87a5923f45ef88ce41d5f7ad2d58572d571536dda5
   languageName: node
   linkType: hard
 
