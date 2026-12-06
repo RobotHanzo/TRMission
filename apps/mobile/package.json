@@ -39,7 +39,7 @@
     "@trm/proto": "workspace:*",
     "@trm/shared": "workspace:*",
     "expo": "~57.0.34",
-    "expo-apple-authentication": "~57.0.1",
+    "expo-apple-authentication": "~58.0.3",
     "expo-application": "~57.0.2",
     "expo-audio": "~57.0.4",
     "expo-auth-session": "~58.0.20",
