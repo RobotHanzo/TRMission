@@ -2403,17 +2403,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@expo/schema-utils@npm:^57.0.2":
-  version: 57.0.2
-  resolution: "@expo/schema-utils@npm:57.0.2"
-  checksum: 10/724e462dbbc81328c115900254d62e1852ffd7c45d91c1c3175bc29e1eb240b5ffd7f64d8186a9edb8336bdac8ad7d61600c66718eaa0d634ce6268acef5332a
-  languageName: node
-  linkType: hard
-
 "@expo/schema-utils@npm:^57.0.3":
   version: 57.0.3
   resolution: "@expo/schema-utils@npm:57.0.3"
   checksum: 10/7ef3fccd6f0c2fea97d7797cdfacf9a340dfae7d77cc52884984cf84977ffa0d0bc70db96716099c4518bcd22f58eace8e9e75624c7721ace7ff639621024d74
+  languageName: node
+  linkType: hard
+
+"@expo/schema-utils@npm:^58.0.3":
+  version: 58.0.3
+  resolution: "@expo/schema-utils@npm:58.0.3"
+  checksum: 10/6c9822e0be87d730f215479bd874fb659dcf3f2e63429bb5171c0b3168f4fbf0dff9dd724df452c8910e548bda5f4d73f754470ff277bb6cdbb8ceb01a91052a
   languageName: node
   linkType: hard
 
@@ -5894,7 +5894,7 @@ __metadata:
     expo-application: "npm:~57.0.2"
     expo-audio: "npm:~57.0.4"
     expo-auth-session: "npm:~58.0.20"
-    expo-build-properties: "npm:~57.0.17"
+    expo-build-properties: "npm:~58.0.12"
     expo-constants: "npm:~57.0.13"
     expo-crypto: "npm:~58.0.9"
     expo-haptics: "npm:~57.0.1"
@@ -9533,16 +9533,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"expo-build-properties@npm:~57.0.17":
-  version: 57.0.17
-  resolution: "expo-build-properties@npm:57.0.17"
+"expo-build-properties@npm:~58.0.12":
+  version: 58.0.12
+  resolution: "expo-build-properties@npm:58.0.12"
   dependencies:
-    "@expo/schema-utils": "npm:^57.0.2"
+    "@expo/schema-utils": "npm:^58.0.3"
     resolve-from: "npm:^5.0.0"
-    semver: "npm:^7.6.0"
+    semver: "npm:^7.7.4"
   peerDependencies:
     expo: "*"
-  checksum: 10/046935b1638fc81a56d62cd5014d506b7339dedc9d85c697f33210839716f91293ae4098e139ea27205c5ebb4123cc6bb1327ec70563ed9ea0cafd5d4313f48f
+  checksum: 10/526c75b2ffc95069d14bb0b72486ea15aada1492b5298cf5d84e787fabc1042e2770fd9ed18ecdebae932a57ac8b82ccc1aa13866cb267db30ba9f75f4033c28
   languageName: node
   linkType: hard
 
