@@ -5902,7 +5902,7 @@ __metadata:
     expo-linking: "npm:~57.0.7"
     expo-notifications: "npm:~57.0.13"
     expo-screen-orientation: "npm:~58.0.4"
-    expo-secure-store: "npm:~57.0.1"
+    expo-secure-store: "npm:~58.0.3"
     expo-splash-screen: "npm:~57.0.7"
     expo-sqlite: "npm:~57.0.1"
     expo-status-bar: "npm:~57.0.1"
@@ -9765,12 +9765,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"expo-secure-store@npm:~57.0.1":
-  version: 57.0.1
-  resolution: "expo-secure-store@npm:57.0.1"
+"expo-secure-store@npm:~58.0.3":
+  version: 58.0.3
+  resolution: "expo-secure-store@npm:58.0.3"
   peerDependencies:
     expo: "*"
-  checksum: 10/d774edb056e543a7291274fa1c8fdaa68c9986148f620d8aef868a3e66703bbd0412ffc093c5137540a56ee9fe967336fff1f066279effb8f874030e0707c22f
+  checksum: 10/da42d8ea76f5254b3f8079f698a92e1e698b122a3683a0f847d7b400faeb00c3dea029e316213ade81871c1e774d85f5af5e99b4637347bd20d770a4c0bd7651
   languageName: node
   linkType: hard
 
