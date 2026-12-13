@@ -22,7 +22,7 @@
     "@trm/proto": "workspace:*",
     "@trm/shared": "workspace:*",
     "canvas-confetti": "^1.9.4",
-    "i18next": "^26.7.2",
+    "i18next": "^27.2.11",
     "immer": "^11.2.14",
     "lucide-react": "^1.87.0",
     "polygon-clipping": "^0.15.7",
