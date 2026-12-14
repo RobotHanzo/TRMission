@@ -1942,6 +1942,20 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@expo/image-utils@npm:^0.12.7":
+  version: 0.12.7
+  resolution: "@expo/image-utils@npm:0.12.7"
+  dependencies:
+    "@expo/require-utils": "npm:^58.0.6"
+    "@expo/spawn-async": "npm:^1.8.0"
+    chalk: "npm:^4.0.0"
+    jimp-compact: "npm:0.16.1"
+    parse-png: "npm:^2.1.0"
+    semver: "npm:^7.7.4"
+  checksum: 10/542bb5314b3ee51f653e516e61fa9739ec6ff22591584043e00051acf3d0d93d5e088c7ad286b2fd1c64d1c97602786078d03c62c5779f869b5b0d83f81d2e6d
+  languageName: node
+  linkType: hard
+
 "@expo/inline-modules@npm:^0.1.10":
   version: 0.1.10
   resolution: "@expo/inline-modules@npm:0.1.10"
@@ -5907,7 +5921,7 @@ __metadata:
     expo-haptics: "npm:~57.0.1"
     expo-linear-gradient: "npm:~58.0.4"
     expo-linking: "npm:~57.0.7"
-    expo-notifications: "npm:~57.0.13"
+    expo-notifications: "npm:~58.1.11"
     expo-screen-orientation: "npm:~58.0.4"
     expo-secure-store: "npm:~58.0.3"
     expo-splash-screen: "npm:~57.0.7"
@@ -9745,20 +9759,20 @@ __metadata:
   languageName: node
   linkType: hard
 
-"expo-notifications@npm:~57.0.13":
-  version: 57.0.13
-  resolution: "expo-notifications@npm:57.0.13"
+"expo-notifications@npm:~58.1.11":
+  version: 58.1.11
+  resolution: "expo-notifications@npm:58.1.11"
   dependencies:
-    "@expo/image-utils": "npm:^0.11.4"
+    "@expo/image-utils": "npm:^0.12.7"
     abort-controller: "npm:^3.0.0"
     badgin: "npm:^1.1.5"
-    expo-application: "npm:~57.0.2"
-    expo-constants: "npm:~57.0.13"
+    expo-application: "npm:~58.1.2"
+    expo-constants: "npm:~58.0.16"
   peerDependencies:
     expo: "*"
     react: "*"
     react-native: "*"
-  checksum: 10/3f5d1594dbe125cc5fdaca9051e60dcc7f394c6101fa090259381ff17d7270fd09865c726084b25b2b616546fbded94081578fdd8d0aeee67fc42073e055e338
+  checksum: 10/d72ded7a7444df2ced5166d5084a3885480853ebce6379f1d1ad1a5507b2e0269625dcfe7e530a32351b71e6a1dc21911c1b3a8bd7461e9aa08d0582fc80a575
   languageName: node
   linkType: hard
 
