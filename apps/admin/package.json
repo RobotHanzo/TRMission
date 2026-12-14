@@ -24,7 +24,7 @@
     "zustand": "^5.1.0"
   },
   "devDependencies": {
-    "@sentry/vite-plugin": "^5.4.0",
+    "@sentry/vite-plugin": "^11.26.0",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.3",
