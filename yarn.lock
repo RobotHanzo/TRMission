@@ -4289,18 +4289,21 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@react-native/jest-preset@npm:0.86.3":
-  version: 0.86.3
-  resolution: "@react-native/jest-preset@npm:0.86.3"
+"@react-native/jest-preset@npm:0.89.0":
+  version: 0.89.0
+  resolution: "@react-native/jest-preset@npm:0.89.0"
   dependencies:
+    "@babel/runtime": "npm:^7.25.0"
     "@jest/create-cache-key-function": "npm:^29.7.0"
-    "@react-native/js-polyfills": "npm:0.86.3"
+    "@react-native/js-polyfills": "npm:0.89.0"
     babel-jest: "npm:^29.7.0"
     jest-environment-node: "npm:^29.7.0"
     regenerator-runtime: "npm:^0.13.2"
   peerDependencies:
+    "@babel/core": ^7.25.2
     react: ^19.2.3
-  checksum: 10/d39acb4188894891210b2e15e1e7092776d6b1a2f40a47414247277f6cfd051151077c0c82cdc69f1843fa652a8ba44517b105df8e13993c363c54fb3bb6ab50
+    react-native: 0.89.0
+  checksum: 10/a1b8814cbe920ee33bb1c4c5620c28d37409920e692873e0b2bc12eac1a8d7ca6e305bc3dc8eb1e19e63a8ee8742b38b00043e2f14a73689653e83c71b2af3ef
   languageName: node
   linkType: hard
 
@@ -4315,6 +4318,13 @@ __metadata:
   version: 0.86.3
   resolution: "@react-native/js-polyfills@npm:0.86.3"
   checksum: 10/5e17bc2f5b638dd54800f749343ed5155d9a5e1076dc4a2d20a5e40079993d049d9e70681dcf62de215d7ad366ea7624a0999712b5a309763ccec86f4f25a749
+  languageName: node
+  linkType: hard
+
+"@react-native/js-polyfills@npm:0.89.0":
+  version: 0.89.0
+  resolution: "@react-native/js-polyfills@npm:0.89.0"
+  checksum: 10/35d7b96cacfc126171949b05870941e5fd4cc0ae5a48c1464b56a3cdc2672cf8bc6a0819be5cd29b105a48bcdf1984be2755d4afb353980e8f889b21e651857b
   languageName: node
   linkType: hard
 
@@ -5874,7 +5884,7 @@ __metadata:
     "@react-native-async-storage/async-storage": "npm:3.1.1"
     "@react-native-community/netinfo": "npm:12.0.1"
     "@react-native-google-signin/google-signin": "npm:^17.0.0"
-    "@react-native/jest-preset": "npm:0.86.3"
+    "@react-native/jest-preset": "npm:0.89.0"
     "@react-navigation/bottom-tabs": "npm:^7.22.0"
     "@react-navigation/elements": "npm:^2.9.46"
     "@react-navigation/native": "npm:^7.5.2"
