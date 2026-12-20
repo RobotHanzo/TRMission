@@ -74,7 +74,8 @@ describe('ChatPanel', () => {
     const { container } = render(<ChatPanel />);
     const author = container.querySelector('.chat-author');
     expect(author?.textContent).toBe('[旁觀者] Watcher One');
-    expect(author).toHaveStyle({ color: 'var(--tr-ink-soft)' });
+    // Inline style, not getComputedStyle: jsdom 31 no longer reports an unresolved var() through it.
+    expect((author as HTMLElement).style.color).toBe('var(--tr-ink-soft)');
   });
 
   it('tags a spectator not yet in the roster as [旁觀者] alone — never the seat-0 "P1" fallback', () => {
