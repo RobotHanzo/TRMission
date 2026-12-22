@@ -217,7 +217,7 @@ const config: ExpoConfig = {
   icon: './assets/icon.png',
   // Chrome theming follows the OS + the in-app theme setting (theme/useTheme.ts).
   userInterfaceStyle: 'automatic',
-  // New Architecture is the default (and only) mode in RN 0.85 / SDK 56 — no flag needed.
+  // New Architecture is the default (and only) mode since RN 0.85 / SDK 56 — no flag needed.
   ios: {
     // iOS 26 Liquid Glass icon: a hand-authored Icon Composer `.icon` bundle (icon.json + a
     // transparent PNG ticket layer, written by scripts/gen-brand-assets.js — see its header).
@@ -418,7 +418,20 @@ const config: ExpoConfig = {
     // small icon is a designer TODO; until then the default icon is at least tinted).
     ['expo-notifications', { color: '#E55509' }],
     // Android 16 = target API 36, mandatory for Play updates from 2026-08-31 (P5 Task 8 pin).
-    ['expo-build-properties', { android: { targetSdkVersion: 36, compileSdkVersion: 36 } }],
+    // compileSdk 37 is SDK 58 / RN 0.88's own floor; it does not opt into API 37 behaviour.
+    // R8 is OFF on purpose: the SDK 58 template turns it on for release builds, and no build of this
+    // app has ever been shrunk. Turn it on in its own PR, with a device pass over ads, Google
+    // sign-in, Sentry and Skia, so a stripped class can't be mistaken for an SDK regression.
+    [
+      'expo-build-properties',
+      {
+        android: {
+          targetSdkVersion: 36,
+          compileSdkVersion: 37,
+          enableMinifyInReleaseBuilds: false,
+        },
+      },
+    ],
     [
       'expo-splash-screen',
       {

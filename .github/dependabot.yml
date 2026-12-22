@@ -39,11 +39,28 @@ updates:
 
       # An Expo SDK bump is a native release: `expo install --fix`, a full prebuild, and a new OTA
       # runtimeVersion fingerprint that fences every already-installed binary. Driven by hand from
-      # apps/mobile. React Native's minor IS its major (0.86 → 0.87 is a breaking release), and
-      # @react-native/jest-preset is pinned to the same exact version, so only patches are allowed.
+      # apps/mobile. The SDK number is the MAJOR of every expo-* package, not only of `expo`: while
+      # just `expo` was listed here, half of them reached 58 on an SDK 57 app. React Native's minor
+      # IS its major (0.86 → 0.87 is a breaking release), and @react-native/jest-preset is pinned to
+      # the same exact version, so only patches are allowed.
       - dependency-name: expo
         update-types: [version-update:semver-major]
+      - dependency-name: expo-*
+        update-types: [version-update:semver-major]
+      - dependency-name: jest-expo
+        update-types: [version-update:semver-major]
+      - dependency-name: '@expo/*'
+        update-types: [version-update:semver-major]
       - dependency-name: react-native
+        update-types: [version-update:semver-major, version-update:semver-minor]
+      - dependency-name: '@react-native/*'
+        update-types: [version-update:semver-major, version-update:semver-minor]
+      # Native code the SDK pins to one line; each new line also narrows the React Native it supports.
+      - dependency-name: react-native-reanimated
+        update-types: [version-update:semver-major, version-update:semver-minor]
+      - dependency-name: react-native-worklets
+        update-types: [version-update:semver-major, version-update:semver-minor]
+      - dependency-name: react-native-gesture-handler
         update-types: [version-update:semver-major, version-update:semver-minor]
 
       # The TS toolchain rides preview channels through npm aliases (`typescript` →
@@ -71,7 +88,7 @@ updates:
           - '@types/react'
           - '@types/react-dom'
 
-      # The Expo SDK 57 compatibility matrix. Individually bumping any member both risks the
+      # The Expo SDK 58 compatibility matrix. Individually bumping any member both risks the
       # matrix and shifts the OTA fingerprint, so they land as a single reviewable PR.
       expo-sdk:
         patterns:

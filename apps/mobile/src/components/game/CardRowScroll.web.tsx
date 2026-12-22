@@ -7,7 +7,7 @@
 // - DRAG-to-scroll with the left button, with the resulting click suppressed once the pointer
 //   moved past a slop so a scroll never triggers a card underneath.
 import { useEffect, useRef } from 'react';
-import { ScrollView } from 'react-native';
+import { ScrollView, type ScrollViewInstance } from 'react-native';
 import type { CardRowScrollProps } from './CardRowScroll';
 
 /** Pointer travel (px) past which a press counts as a drag and the click is swallowed. */
@@ -17,7 +17,7 @@ export function CardRowScroll({
   contentContainerStyle,
   children,
 }: CardRowScrollProps): React.JSX.Element {
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<ScrollViewInstance>(null);
 
   useEffect(() => {
     const view = scrollRef.current as unknown as {

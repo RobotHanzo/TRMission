@@ -9,7 +9,15 @@
 // panel voice (TrayHead's dashed leader) is shared with the web's .tray-head.
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import {
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  useWindowDimensions,
+  View,
+  type ViewInstance,
+} from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import Animated, {
   Easing,
@@ -721,7 +729,7 @@ export function GameStage({
           // The dock is the only always-mounted HUD surface on phones (its panels swap by tab).
           // Registering it as a flight anchor gives card draws a destination even while the Hand
           // tab is inactive — otherwise the flight has no `hand` target and silently no-ops.
-          ref={(v: View | null) => registerAnimTarget('dock', v)}
+          ref={(v: ViewInstance | null) => registerAnimTarget('dock', v)}
           collapsable={false}
           style={[
             styles.dock,

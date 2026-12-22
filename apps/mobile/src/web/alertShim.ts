@@ -9,7 +9,7 @@
 import { Alert, type AlertButton } from 'react-native';
 
 Alert.alert = (title, message, buttons) => {
-  const text = message ? `${title}\n\n${message}` : title;
+  const text = message ? `${title}\n\n${message}` : (title ?? '');
   const list: AlertButton[] = buttons ?? [];
   if (list.length <= 1) {
     window.alert(text);

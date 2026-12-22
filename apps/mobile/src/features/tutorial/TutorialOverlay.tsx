@@ -17,6 +17,7 @@ import {
   Text,
   useWindowDimensions,
   View,
+  type ViewInstance,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -201,7 +202,7 @@ export function TutorialOverlay(props: TutorialOverlayProps) {
   // coach's window rect is captured only when its LAYOUT changes; the caret pixel then derives in
   // render from whatever spotRects the tracking hook hands over — so a camera glide that updates
   // the rects every frame moves the caret smoothly without a native measure round-trip per tick.
-  const coachRef = useRef<View>(null);
+  const coachRef = useRef<ViewInstance>(null);
   const [coachRect, setCoachRect] = useState<{ x: number; y: number; w: number; h: number } | null>(
     null,
   );

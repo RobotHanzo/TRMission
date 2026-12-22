@@ -1,6 +1,6 @@
-// Runs the AppDelegate patch in withRemoteNotificationErrorGuard.js against the REAL Expo SDK 56
-// bare template (`__fixtures__/expo-sdk56-bare-AppDelegate.swift`, verbatim from
-// expo-template-bare-minimum@56.0.31), because `expo prebuild -p ios` refuses to run off macOS and
+// Runs the AppDelegate patch in withRemoteNotificationErrorGuard.js against the REAL Expo SDK 58
+// bare template (`__fixtures__/expo-sdk58-bare-AppDelegate.swift`, verbatim from
+// expo-template-bare-minimum@58.0.40), because `expo prebuild -p ios` refuses to run off macOS and
 // nobody on this project owns a Mac. It cannot compile the injected Swift — the macOS lane does
 // that — so what it pins is the part that silently rots: the anchors. A template that moves must
 // FAIL the prebuild, never quietly drop the guard.
@@ -17,7 +17,7 @@ const { applyRemoteNotificationErrorGuard, MARKER } =
 /* eslint-enable @typescript-eslint/no-require-imports */
 
 const TEMPLATE = fs.readFileSync(
-  path.join(__dirname, '__fixtures__', 'expo-sdk56-bare-AppDelegate.swift'),
+  path.join(__dirname, '__fixtures__', 'expo-sdk58-bare-AppDelegate.swift'),
   'utf8',
 );
 const DOMAIN = 'dev.robothanzo.trmission.remote-notifications';
@@ -26,7 +26,7 @@ const patch = (contents: string = TEMPLATE): string =>
   applyRemoteNotificationErrorGuard(contents, { errorDomain: DOMAIN });
 
 describe('withRemoteNotificationErrorGuard', () => {
-  it('injects the guard into the SDK 56 template', () => {
+  it('injects the guard into the SDK 58 template', () => {
     const out = patch();
 
     expect(out).toContain(MARKER);
@@ -46,11 +46,11 @@ describe('withRemoteNotificationErrorGuard', () => {
     expect(out.match(/^import ObjectiveC$/gm)).toHaveLength(1);
     // Injected INSIDE the class, above `var window`, not after its closing brace.
     expect(out.indexOf(MARKER)).toBeGreaterThan(
-      out.indexOf('class AppDelegate: ExpoAppDelegate {'),
+      out.indexOf('class AppDelegate: ExpoAppDelegate, ExpoReactNativeFactoryProvider {'),
     );
     expect(out.indexOf(MARKER)).toBeLessThan(out.indexOf('var window: UIWindow?'));
     // Nothing the template already did was dropped or unbalanced.
-    expect(out).toContain('factory.startReactNative(');
+    expect(out).toContain('reactNativeFactory = factory');
     expect(out.split('{')).toHaveLength(out.split('}').length);
   });
 
@@ -61,17 +61,23 @@ describe('withRemoteNotificationErrorGuard', () => {
 
   it('throws when the template no longer declares `class AppDelegate: ExpoAppDelegate`', () => {
     const renamed = TEMPLATE.replace(
-      'class AppDelegate: ExpoAppDelegate {',
-      'class ExpoAppDelegateSubclass: ExpoAppDelegate {',
+      'class AppDelegate: ExpoAppDelegate, ExpoReactNativeFactoryProvider {',
+      'class ExpoAppDelegateSubclass: ExpoAppDelegate, ExpoReactNativeFactoryProvider {',
     );
     expect(() => patch(renamed)).toThrow(/AppDelegate.swift/);
   });
 
   it('accepts an access modifier on the class declaration', () => {
     const exported = TEMPLATE.replace(
-      'class AppDelegate: ExpoAppDelegate {',
-      'public final class AppDelegate: ExpoAppDelegate {',
+      'class AppDelegate: ExpoAppDelegate, ExpoReactNativeFactoryProvider {',
+      'public final class AppDelegate: ExpoAppDelegate, ExpoReactNativeFactoryProvider {',
     );
     expect(patch(exported)).toContain(MARKER);
+  });
+
+  it('accepts a class declaration with no protocols (the SDK 56/57 shape)', () => {
+    const bare = TEMPLATE.replace(', ExpoReactNativeFactoryProvider {', ' {');
+    expect(bare).toContain('class AppDelegate: ExpoAppDelegate {');
+    expect(patch(bare)).toContain(MARKER);
   });
 });

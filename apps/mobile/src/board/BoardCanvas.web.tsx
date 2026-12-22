@@ -25,7 +25,7 @@
 // Desktop input parity: a wheel listener feeds cam.wheelZoom (focal-anchored, like the web
 // client's wheel zoom); RNGH already maps mouse drag → pan and double-click → zoom.
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { PixelRatio, StyleSheet, View } from 'react-native';
+import { PixelRatio, StyleSheet, View, type ViewInstance } from 'react-native';
 import Animated, {
   runOnJS,
   useAnimatedReaction,
@@ -205,7 +205,7 @@ export function BoardCanvas({
   }, [camTransform, baseSV, dpr]);
 
   // Mouse-wheel zoom about the cursor (native wheel event — RNGH has no wheel gesture).
-  const wheelHostRef = useRef<View>(null);
+  const wheelHostRef = useRef<ViewInstance>(null);
   useEffect(() => {
     const node = wheelHostRef.current as unknown as HTMLElement | null;
     if (!node || typeof node.addEventListener !== 'function') return;

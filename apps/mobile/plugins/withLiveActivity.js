@@ -22,7 +22,7 @@ const TARGET_NAME = 'TRMissionWidget';
 /** Appended to the app's bundle id — the widget needs its own App ID + provisioning profile
  *  (fastlane/Matchfile lists it; the beta lane signs both targets). */
 const BUNDLE_SUFFIX = 'LiveActivity';
-/** ActivityKit is iOS 16.1+; SDK 56's own floor is 16.4, so this is only a backstop. */
+/** ActivityKit is iOS 16.1+; SDK 58's own floor is 16.4, so this is only a backstop. */
 const MIN_DEPLOYMENT_TARGET = '16.4';
 
 /** Widget-only sources (checked in under apps/mobile/ios-live-activity). */
