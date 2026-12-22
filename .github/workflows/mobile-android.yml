@@ -249,6 +249,12 @@ jobs:
       # merge, dex) persist across runs too, riding the local build cache that setup-gradle (above)
       # restores/saves.
       #
+      # --max-workers=2 (default: one per core, 4) keeps the C++ builds from running all at once. When
+      # RNRepo has no prebuilts for the current React Native (0.88.2 had none), Skia, Reanimated,
+      # Worklets and expo-modules-core all compile from source, each with its own full set of ninja
+      # jobs, and the first such run ended with the runner being shut down mid-compile — most likely
+      # out of memory. Raise it again once the RNRepo log lists supported packages.
+      #
       # -x lintVitalRelease skips Android's release lint — a multi-minute task, and the one that
       # forced app.config.ts's metaspace bump to stop it OOMing. JS/TS lint is already gated in
       # mobile-ci.yml; the native lint here mostly flags manifest/resource issues, an acceptable
@@ -300,7 +306,7 @@ jobs:
           TRM_ANDROID_ABIS: ${{ github.ref_type != 'tag' && 'arm64-v8a,x86_64' || '' }}
         run: |
           node ../scripts/fingerprintEnv.js --assert
-          ./gradlew :app:bundleRelease -x lintVitalRelease --parallel --build-cache \
+          ./gradlew :app:bundleRelease -x lintVitalRelease --parallel --max-workers=2 --build-cache \
             -Pandroid.injected.signing.store.file="$RUNNER_TEMP/release.keystore" \
             -Pandroid.injected.signing.store.password="${{ secrets.ANDROID_KEYSTORE_PASSWORD }}" \
             -Pandroid.injected.signing.key.alias="${{ secrets.ANDROID_KEY_ALIAS }}" \

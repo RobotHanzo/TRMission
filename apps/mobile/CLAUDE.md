@@ -39,26 +39,28 @@ Read the one for the area you're touching (Claude Code loads them on demand):
 
 ## Stack & pins
 
-- **Expo SDK 57** (RN 0.86, React 19.2.3, New Architecture, Hermes). `expo-*` modules use SDK 57's
-  unified `~57.0.x` versioning — reconcile any dep via `npx expo install --check`, not by hand.
+- **Expo SDK 58** (RN 0.88, React 19.3, New Architecture, Hermes). `expo-*` modules carry the SDK
+  number as their major — reconcile any dep via `npx expo install --check`, not by hand.
   The SDK's `bundledNativeModules.json` is the native compatibility contract and **outranks npm
-  `latest`**: it deliberately holds several packages below their newest release (async-storage
-  2.2.0, gesture-handler ~2.32, webview 13.16.1, worklets 0.10.1). Don't "upgrade" those past
-  the SDK. A `~57.0.x` range is NOT protection either — an `expo-*` patch may need a newer
-  `expo-modules-core` than this tree has, and it fails at the native compile, not at install.
-  `expo-store-review` is pinned **exact to 57.0.1** for that reason: 57.0.2's Swift calls
-  `SceneGeometry.foregroundScene()`, absent from expo-modules-core 57.0.10, and the iOS archive
-  fails with `cannot find 'SceneGeometry' in scope`. Move it with the SDK, not ahead of it.
-  `@shopify/react-native-skia` is the counter-example — 2.11.0 sits above the SDK's 2.6.2 and
+  `latest`**: it deliberately holds several packages below their newest release (reanimated 4.7.1,
+  worklets 0.13.3, gesture-handler ~3.3, svg 15.16.0). Don't "upgrade" those past the SDK. A
+  `~58.0.x` range is NOT protection either — an `expo-*` patch may need a newer `expo-modules-core`
+  than this tree has, and it fails at the native compile, not at install.
+  Deliberately off the contract: `react`/`react-dom` (one shared pin with web and admin),
+  `@react-native-async-storage/async-storage` 3 (the SDK lists 2.2.0) and `@sentry/react-native`.
+- **gesture-handler 3** still runs our `Gesture.*` builder chains, through its legacy detector. Its
+  composed type is `LegacyComposedGesture`, and `GestureDetector` now throws in dev without a
+  `GestureHandlerRootView` above it, so a test that renders one needs that wrapper.
+- **RN 0.88's strict types**: a host ref is `ViewInstance` / `ScrollViewInstance`, not `View` /
+  `ScrollView`.
+- **R8 stays off** (`enableMinifyInReleaseBuilds: false` in `app.config.ts`) although the SDK 58
+  template turns it on; enabling it is a change of its own, with a device pass.
+- `@shopify/react-native-skia` is the counter-example — 2.11.0 sits above the SDK's 2.6.2 and
   builds on both platforms; from 2.7 its prebuilt binaries are ordinary npm dependencies
   (`react-native-skia-apple-ios` / `react-native-skia-android`) resolved by the podspec and
   `build.gradle`, so the `install-skia` bin the release lanes used to call no longer exists.
 - **React Navigation 7** native-stack (not Expo Router — few screens, heavily custom UI).
-- **jest 29** (NOT 30): `jest-expo@57` is still a jest-29 preset (its deps pin `babel-jest`,
-  `@jest/globals` and `jest-environment-jsdom` to ^29); a jest-30 runtime collides with its
-  jest-29 internals. Keep the whole `jest*` stack on 29 — and `@testing-library/react-native` on
-  **13**, since v14 swaps the `react-test-renderer` peer for the new `test-renderer` package that
-  the jest-expo preset does not wire up.
+- **jest 30** with `@testing-library/react-native` **14**; `jest-expo` moves with the SDK.
 - **`react-native-google-mobile-ads` pinned exact to 16.3.4** (issue #50) — a Kotlin-toolchain
   collision, not a preference; `src/ads/CLAUDE.md` has the reason and the policy boundary on
   placements. A Dependabot batch moved it to 16.4.0 anyway and took the Android release lane down,

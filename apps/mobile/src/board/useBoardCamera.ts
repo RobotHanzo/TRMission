@@ -13,7 +13,7 @@
 // thread worse than the live-vector redraw it was replacing). `settled` and `zoomingSV` are
 // untouched (BoardCanvas.web.tsx depends on their exact settle-only cadence).
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Gesture, type ComposedGesture } from 'react-native-gesture-handler';
+import { Gesture, type LegacyComposedGesture } from 'react-native-gesture-handler';
 import {
   Easing,
   runOnJS,
@@ -70,7 +70,7 @@ export interface BoardCamera {
    *  runtime — and react-native-worklets throws hard on a ComposedGesture ("Cannot copy value of
    *  type `ComposedGesture`", which drops the entire pending job batch and takes the frame-callback
    *  registry down with it). Destructure the shared values you need OUTSIDE the worklet. */
-  gesture: ComposedGesture;
+  gesture: LegacyComposedGesture;
   /** Quantized zoom state driving MapSceneSkia's counter-scaling. */
   lod: BoardLod;
   /** TRUE while a gesture or programmatic glide is moving the camera (React state — flips only
@@ -339,7 +339,7 @@ export function useBoardCamera(
   const panActive = useSharedValue(false);
   const pinchActive = useSharedValue(false);
 
-  const gesture = useMemo<ComposedGesture>(() => {
+  const gesture = useMemo<LegacyComposedGesture>(() => {
     const pan = Gesture.Pan()
       .averageTouches(true)
       .onStart(() => {

@@ -158,10 +158,12 @@ Yarn 4 workspace from the root lockfile), **github-actions**, **docker** (both D
 **docker-compose** (root compose images). Two things to know before editing it:
 
 - **The groups are load-bearing, not noise reduction.** `react` (exact-pinned and identical across
-  web/admin/mobile), `expo-sdk` (the SDK 57 compat matrix — an individual bump also shifts the OTA
+  web/admin/mobile), `expo-sdk` (the SDK 58 compat matrix — an individual bump also shifts the OTA
   runtimeVersion fingerprint), and `vite-vitest` (vite 8 ⇄ vitest 4 ⇄ plugin-react 6) are only
-  correct as units. Majors are ignored on `react*`, `expo`, `react-native` (whose _minor_ is a
-  breaking release), and the `node`/`mongo` images; those are hand-driven migrations. Groups match
+  correct as units. Majors are ignored on `react*`, every Expo package (`expo`, `expo-*`,
+  `jest-expo`, `@expo/*` — their major IS the SDK), `react-native` and `@react-native/*` (whose
+  _minor_ is a breaking release), reanimated/worklets/gesture-handler (minors too), and the
+  `node`/`mongo` images; those are hand-driven migrations. Groups match
   top-down, first hit wins.
 - **The `github-actions` entry must list every directory holding action files.** `/` only covers
   `.github/workflows/`; `.github/actions/*` is listed separately for the composite action. Add a

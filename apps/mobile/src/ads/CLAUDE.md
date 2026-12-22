@@ -53,11 +53,12 @@ by the Kotlin the Expo SDK's Android toolchain runs (`:react-native-google-mobil
 `compileReleaseKotlin` fails). Bumping `kotlinVersion` instead breaks other autolinked modules
 (upstream invertase#863), so keep the caret off until Expo's own Kotlin catches up.
 
-**Still true on Expo SDK 57 / RN 0.86.** A Dependabot batch (`5a26925`, merged in `06841cd`) moved
+**It was still true on Expo SDK 57 / RN 0.86.** A Dependabot batch (`5a26925`, merged in `06841cd`) moved
 the pin to 16.4.0 and the Android release lane failed with exactly this error — the expected Kotlin
 metadata version was 2.1.0, unchanged from the SDK 56 finding above. The pin is now enforced a
 second time, in `.github/dependabot.yml`'s `ignore` list, so a grouped batch cannot quietly lift it
-again; re-test it only when the SDK's own Kotlin moves.
+again. **SDK 58 / RN 0.88 moves Kotlin to 2.2.0**, so the reason may be gone, but 16.4.0 has not been
+built against it: re-test it in its own PR before lifting the pin.
 
 **Adding the plugin changed the OTA fingerprint** — the first OTA after it landed needed a fresh
 native build on both stores.

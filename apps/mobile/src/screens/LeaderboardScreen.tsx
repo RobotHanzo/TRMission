@@ -154,7 +154,7 @@ export function LeaderboardScreen(): React.JSX.Element {
               </Text>
               <Text style={[styles.value, { color: tokens.ink }]}>{metricValue(mine)}</Text>
             </View>
-          ) : null
+          ) : undefined
         }
         renderItem={({ item: r }) => {
           const isMine = !!user && r.userId === user.id;
@@ -184,7 +184,7 @@ export function LeaderboardScreen(): React.JSX.Element {
             >
               <Text style={{ color: tokens.blue }}>{t('leaderboard.loadMore')}</Text>
             </Pressable>
-          ) : null
+          ) : undefined
         }
       />
       {/* Docked below the list, never beside the scope/metric controls. It carries the floating tab

@@ -11,7 +11,7 @@ Injects the Live Activity widget extension **target** into the generated pbxproj
 targets compile one declaration. Feature context: `../modules/live-activity/CLAUDE.md`.
 
 Three `xcode` API traps are handled and pinned by `withLiveActivity.test.ts` (which runs the plugin
-against a real SDK-56 template pbxproj fixture — `expo prebuild -p ios` refuses to run off macOS):
+against a real SDK-58 template pbxproj fixture — `expo prebuild -p ios` refuses to run off macOS):
 
 1. `pbxTargetByName` can't find a target `addTarget` created (its section comment is quoted),
 2. `addTargetDependency` silently no-ops unless the PBXTargetDependency/PBXContainerItemProxy
@@ -41,7 +41,7 @@ Two things about the shape, both forced:
    overrides `didFinishLaunchingWithOptions` (a second one wouldn't compile) and `init()` can't be
    overridden across modules — `ExpoAppDelegate.init()` is `public`, not `open`.
 
-`withRemoteNotificationErrorGuard.test.ts` runs the patch against the real SDK 56 template
-(`__fixtures__/expo-sdk56-bare-AppDelegate.swift`) and pins the anchors; the plugin throws when they
+`withRemoteNotificationErrorGuard.test.ts` runs the patch against the real SDK 58 template
+(`__fixtures__/expo-sdk58-bare-AppDelegate.swift`) and pins the anchors; the plugin throws when they
 stop matching, so a template change fails `expo prebuild` instead of silently dropping the guard.
 Only the macOS lane can prove the injected Swift compiles.

@@ -6,7 +6,16 @@
 // missions peek and discards drop away before committing.
 import { useEffect, useRef, useState, type PropsWithChildren } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Animated, Easing, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import {
+  Animated,
+  Easing,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+  type ViewInstance,
+} from 'react-native';
 import { ChevronDown, ChevronRight } from 'lucide-react-native';
 import type { CardCounts } from '@trm/proto';
 import { TICKET_DEAL_STAGGER_MS } from '@trm/client-core/game/tickets';
@@ -38,7 +47,7 @@ interface Rect {
 
 /** measureInWindow with a timeout fallback — measurement silently never calling back (jest, a
  *  mid-teardown view) must degrade to "commit instantly", never hang the confirm. */
-const measureIn = (v: View | null, timeoutMs = 120): Promise<Rect | null> =>
+const measureIn = (v: ViewInstance | null, timeoutMs = 120): Promise<Rect | null> =>
   new Promise((resolve) => {
     if (!v) {
       resolve(null);
@@ -70,7 +79,7 @@ function OfferSlot({
   reduced: boolean;
   flight: Flight | undefined;
   flightProgress: Animated.Value;
-  onRef(v: View | null): void;
+  onRef(v: ViewInstance | null): void;
 }>) {
   const deal = useRef(new Animated.Value(reduced ? 1 : 0)).current;
   useEffect(() => {
@@ -175,8 +184,8 @@ export function TicketChooser({
   const [confirming, setConfirming] = useState(false);
   const [flights, setFlights] = useState<Map<string, Flight>>(new Map());
   const flightProgress = useRef(new Animated.Value(0)).current;
-  const slotRefs = useRef(new Map<string, View>()).current;
-  const keptToggleRef = useRef<View>(null);
+  const slotRefs = useRef(new Map<string, ViewInstance>()).current;
+  const keptToggleRef = useRef<ViewInstance>(null);
 
   // A deal-out tick per offered ticket, synced to the deal-in flip — the same cue as a tunnel
   // reveal. Keyed by the offer CONTENTS (not array identity): during simultaneous setup

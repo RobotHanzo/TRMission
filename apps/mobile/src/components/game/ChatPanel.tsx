@@ -3,7 +3,15 @@
 // Spectators see the panel read-only.
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import {
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+  type ScrollViewInstance,
+} from 'react-native';
 import { useChat } from '../../store/chat';
 import { useGame } from '../../store/game';
 import { useModeration } from '../../store/moderation';
@@ -39,7 +47,7 @@ export function ChatPanel({ disabled = false }: { disabled?: boolean | undefined
   const [teamChannel, setTeamChannel] = useState(false);
   const [sheetTarget, setSheetTarget] = useState<{ id: string; name: string } | null>(null);
   const sentAt = useRef<number[]>([]);
-  const listRef = useRef<ScrollView>(null);
+  const listRef = useRef<ScrollViewInstance>(null);
 
   // Blocked authors are muted client-side: their free text AND presets never render.
   const visible = messages.filter((m) => !blocked.has(m.playerId));

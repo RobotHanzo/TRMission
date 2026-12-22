@@ -1,5 +1,5 @@
-// Exercises the pbxproj surgery in withLiveActivity.js against the REAL Expo SDK 56 bare template
-// project (`__fixtures__/expo-sdk56-bare.pbxproj`, renamed HelloWorld→TRMission exactly as prebuild
+// Exercises the pbxproj surgery in withLiveActivity.js against the REAL Expo SDK 58 bare template
+// project (`__fixtures__/expo-sdk58-bare.pbxproj`, renamed HelloWorld→TRMission exactly as prebuild
 // does), because `expo prebuild -p ios` refuses to run off macOS/Linux and nobody on this project
 // owns a Mac. The live counterpart is the "Verify the Live Activity widget target was injected" step
 // in .github/workflows/mobile-ios.yml, which asserts the same shape after a real prebuild; this test
@@ -43,7 +43,7 @@ const { applyLiveActivityTarget, TARGET_NAME, BUNDLE_SUFFIX } = require('./withL
 
 const APP_NAME = 'TRMission';
 const APP_BUNDLE_ID = 'dev.robothanzo.trmission';
-const FIXTURE = path.join(__dirname, '__fixtures__', 'expo-sdk56-bare.pbxproj');
+const FIXTURE = path.join(__dirname, '__fixtures__', 'expo-sdk58-bare.pbxproj');
 const MOBILE_ROOT = path.join(__dirname, '..');
 
 const unquote = (v: string | undefined): string => String(v ?? '').replace(/^"(.*)"$/, '$1');

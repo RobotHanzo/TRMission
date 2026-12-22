@@ -6,6 +6,7 @@
 // is also narrowed to the compact tier, since the dock only exists below 700dp.
 import { render, screen, fireEvent, within } from '@testing-library/react-native';
 import { Dimensions } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { create } from '@bufbuild/protobuf';
 import { CardColor as PbCardColor, GameSnapshotSchema, Phase, type GameSnapshot } from '@trm/proto';
 import '../i18n'; // side-effect i18next init (zh-Hant default)
@@ -56,8 +57,10 @@ const snap = (): GameSnapshot =>
   });
 
 const renderStage = (gate?: ActionGate) =>
+  // App.tsx mounts this root; gesture-handler 3 throws when a GestureDetector has none above it.
   render(
     <GameStage snapshot={snap()} commands={null} onLeave={() => {}} sandbox actionGate={gate} />,
+    { wrapper: GestureHandlerRootView },
   );
 
 /** The mission-deck button, labelled with what's left in the deck. */

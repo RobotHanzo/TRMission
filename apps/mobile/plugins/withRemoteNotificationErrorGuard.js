@@ -7,8 +7,8 @@
 // its @objc subscribers — segfaults in `_swift_stdlib_bridgeErrorToNSError` before expo-notifications
 // (a subscriber) ever hears about the failure. EXC_BAD_ACCESS at 0x18 on the main thread, and the
 // wedged state survives every retry until the DEVICE is rebooted, so the app is simply unusable for
-// as long as it lasts. Neither `expo` nor `expo-modules-core` guards it as of the newest SDK 56
-// patch releases (56.0.17 / 56.0.22).
+// as long as it lasts. Neither `expo` nor `expo-modules-core` guards it as of
+// SDK 58 (58.1.4 / 58.2.3).
 //
 // The guard has to sit BELOW that bridge: Swift can't so much as look at a null existential without
 // tripping the same crash, but in the ObjC runtime a nil error is just nil. So swap the crashing
@@ -27,8 +27,13 @@ const { withAppDelegate } = require('@expo/config-plugins');
 /** Idempotency marker, and what to grep for in a generated `ios/TRMission/AppDelegate.swift`. */
 const MARKER = 'TRM null-APNs-error guard';
 
-/** The class `expo prebuild` writes (SDK 56 bare template), tolerating an access modifier. */
-const CLASS_ANCHOR = /^((?:(?:public|open|final)\s+)*class AppDelegate: ExpoAppDelegate \{)$/m;
+/**
+ * The class `expo prebuild` writes (SDK 58 bare template), tolerating an access modifier and any
+ * protocols after the superclass — SDK 58 added `ExpoReactNativeFactoryProvider` for its
+ * scene-based life cycle.
+ */
+const CLASS_ANCHOR =
+  /^((?:(?:public|open|final)\s+)*class AppDelegate: ExpoAppDelegate(?:, *[A-Za-z_][\w.]*)* \{)$/m;
 
 /** The last import of the template's header block — the ObjC runtime import goes after it. */
 const IMPORT_ANCHOR =
@@ -98,7 +103,7 @@ function applyRemoteNotificationErrorGuard(contents, { errorDomain }) {
 
   if (!CLASS_ANCHOR.test(contents)) {
     throw new Error(
-      "withRemoteNotificationErrorGuard: couldn't find `class AppDelegate: ExpoAppDelegate {` in the generated AppDelegate.swift — the Expo template must have changed.",
+      "withRemoteNotificationErrorGuard: couldn't find `class AppDelegate: ExpoAppDelegate` in the generated AppDelegate.swift — the Expo template must have changed.",
     );
   }
   let patched = contents.replace(CLASS_ANCHOR, `$1\n${guard}`);
