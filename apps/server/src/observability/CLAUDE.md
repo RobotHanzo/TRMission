@@ -31,7 +31,7 @@ because attaching the snapshot would commit the very leak the guard just stopped
 
 `beforeSend`/`beforeSendTransaction`/`beforeBreadcrumb` all run `@trm/shared`'s
 `scrubTelemetryEvent`, the single denylist shared with web/admin/mobile. That denylist withholds
-game secrets, credentials and ad identifiers only — `sendDefaultPii` is **on**, so request context
+game secrets, credentials and ad identifiers only — `dataCollection.userInfo` is **on** (v11's replacement for `sendDefaultPii`), so request context
 (client IP, headers, body) rides along and the dangerous keys inside it (`cookie`, `authorization`,
 `password`) are dropped by name rather than by suppressing the lot.
 
