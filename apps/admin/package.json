@@ -13,11 +13,11 @@
     "lint": "eslint src"
   },
   "dependencies": {
-    "@sentry/react": "^11.26.0",
+    "@sentry/react": "^11.28.0",
     "@trm/map-data": "workspace:*",
     "@trm/shared": "workspace:*",
-    "i18next": "^27.2.11",
-    "lucide-react": "^1.89.0",
+    "i18next": "^27.2.13",
+    "lucide-react": "^1.94.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-i18next": "^18.0.3",
