@@ -24,7 +24,7 @@
     "@nestjs/throttler": "^6.8.0",
     "@node-rs/argon2": "^2.2.2",
     "@resvg/resvg-js": "^2.6.2",
-    "@sentry/nestjs": "^10.74.0",
+    "@sentry/nestjs": "^11.28.0",
     "@trm/bots": "workspace:*",
     "@trm/codec": "workspace:*",
     "@trm/engine": "workspace:*",

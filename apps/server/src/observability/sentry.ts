@@ -46,7 +46,9 @@ export function initSentry(): boolean {
     // "which account, from where, with what payload" is most of what makes a 500 diagnosable, and
     // the pieces of it that ARE dangerous — `cookie`, `authorization`, `password` — are dropped by
     // key name in the denylist below rather than by suppressing the whole envelope.
-    sendDefaultPii: true,
+    // v11 replaced `sendDefaultPii` with `dataCollection`; every category defaults to on, so this
+    // is the same behaviour as the old `sendDefaultPii: true` (user info, IP, cookies, headers).
+    dataCollection: { userInfo: true },
     // A sampler rather than a flat `tracesSampleRate` (which it would supersede anyway) so the
     // infra pollers can be dropped outright instead of eating the quota at the same rate as play.
     tracesSampler: ({ name }) =>
