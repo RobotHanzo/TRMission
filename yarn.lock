@@ -5888,7 +5888,7 @@ __metadata:
     expo-screen-orientation: "npm:~58.0.4"
     expo-secure-store: "npm:~58.0.4"
     expo-splash-screen: "npm:~57.0.7"
-    expo-sqlite: "npm:~57.0.1"
+    expo-sqlite: "npm:~58.0.20"
     expo-status-bar: "npm:~57.0.1"
     expo-store-review: "npm:58.0.3"
     expo-tracking-transparency: "npm:~58.1.0"
@@ -9737,16 +9737,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"expo-sqlite@npm:~57.0.1":
-  version: 57.0.1
-  resolution: "expo-sqlite@npm:57.0.1"
+"expo-sqlite@npm:~58.0.20":
+  version: 58.0.20
+  resolution: "expo-sqlite@npm:58.0.20"
   dependencies:
     await-lock: "npm:^2.2.2"
   peerDependencies:
     expo: "*"
     react: "*"
     react-native: "*"
-  checksum: 10/2657eb25712d6daa35fe1e6b02e8e48019781e8a6fc492a80dc1ea2e94f2ea17a35f6e732d19ff36bd36d4f1c0163ff10bb8622b01fbee0fb8a7025fbc91d8e9
+  checksum: 10/d01252872972c559ee2d9a5e54dae79051dbb3a860055ee4769586f0fd001753ea22e6e967608f49bf837ee6d2634dd53b06e12d0575e987266748843a3b7785
   languageName: node
   linkType: hard
 
