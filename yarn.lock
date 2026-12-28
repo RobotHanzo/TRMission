@@ -1635,27 +1635,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@expo/config-plugins@npm:~57.0.8":
-  version: 57.0.8
-  resolution: "@expo/config-plugins@npm:57.0.8"
-  dependencies:
-    "@expo/config-types": "npm:^57.0.2"
-    "@expo/json-file": "npm:~11.0.1"
-    "@expo/plist": "npm:^0.8.1"
-    "@expo/require-utils": "npm:^57.0.4"
-    "@expo/sdk-runtime-versions": "npm:^1.0.0"
-    chalk: "npm:^4.1.2"
-    debug: "npm:^4.3.5"
-    getenv: "npm:^2.0.0"
-    glob: "npm:^13.0.0"
-    semver: "npm:^7.5.4"
-    slugify: "npm:^1.6.6"
-    xcode: "npm:^3.0.1"
-    xml2js: "npm:0.6.0"
-  checksum: 10/ce44c73c586bfae94e934480e749830a826a1de333fa5ceab02c5e11e02b869e0283050fe749b64fa64b35523750d29e36f38dc40057fcc9af5b773a17824e39
-  languageName: node
-  linkType: hard
-
 "@expo/config-plugins@npm:~58.0.14":
   version: 58.0.14
   resolution: "@expo/config-plugins@npm:58.0.14"
@@ -1673,6 +1652,26 @@ __metadata:
     xcode: "npm:^4.0.0"
     xml2js: "npm:0.6.0"
   checksum: 10/53e9ec36e2717673777261f9cb33e9c6d1fe433c176a3f4fee0504c25f3d104773008298b9c40e23351a1b213a8eaace064e91fc5a08aad626d81cb986f26c52
+  languageName: node
+  linkType: hard
+
+"@expo/config-plugins@npm:~58.0.15":
+  version: 58.0.15
+  resolution: "@expo/config-plugins@npm:58.0.15"
+  dependencies:
+    "@expo/config-types": "npm:^58.0.3"
+    "@expo/json-file": "npm:~11.2.1"
+    "@expo/plist": "npm:^0.10.3"
+    "@expo/require-utils": "npm:^58.0.6"
+    "@expo/sdk-runtime-versions": "npm:^1.0.1"
+    chalk: "npm:^4.1.2"
+    debug: "npm:^4.3.5"
+    semver: "npm:^7.7.4"
+    slugify: "npm:^1.6.6"
+    tinyglobby: "npm:^0.2.15"
+    xcode: "npm:^4.0.0"
+    xml2js: "npm:0.6.0"
+  checksum: 10/1734ac719f5b078417aa8fc46353b2d65dec025c4378d26c97ae6218f78f15ade020cae96749776d6bbc5f5085867f0624e57cb42e985ff8a4346996c130b5ff
   languageName: node
   linkType: hard
 
@@ -1845,6 +1844,20 @@ __metadata:
     parse-png: "npm:^2.1.0"
     semver: "npm:^7.6.0"
   checksum: 10/ecc76eef1ee686a8981cea787c7762113703a964a172394d3599f4ae70df89ea210f7867e52f140280138857fb89fe84aa43773083bf47b47ecf2942d7105073
+  languageName: node
+  linkType: hard
+
+"@expo/image-utils@npm:^0.12.7":
+  version: 0.12.7
+  resolution: "@expo/image-utils@npm:0.12.7"
+  dependencies:
+    "@expo/require-utils": "npm:^58.0.6"
+    "@expo/spawn-async": "npm:^1.8.0"
+    chalk: "npm:^4.0.0"
+    jimp-compact: "npm:0.16.1"
+    parse-png: "npm:^2.1.0"
+    semver: "npm:^7.7.4"
+  checksum: 10/542bb5314b3ee51f653e516e61fa9739ec6ff22591584043e00051acf3d0d93d5e088c7ad286b2fd1c64d1c97602786078d03c62c5779f869b5b0d83f81d2e6d
   languageName: node
   linkType: hard
 
@@ -2175,6 +2188,16 @@ __metadata:
     "@xmldom/xmldom": "npm:^0.8.8"
     xmlbuilder: "npm:^15.1.1"
   checksum: 10/ebf48f68557d6df27641bb6830dbb9e62db15f62db9bd2fd838ccad6799b1fa6277c0850b0481d772bc77c05735cb6b1a002a21cb91f1a2309e7c8b76168a4c6
+  languageName: node
+  linkType: hard
+
+"@expo/plist@npm:^0.10.3":
+  version: 0.10.3
+  resolution: "@expo/plist@npm:0.10.3"
+  dependencies:
+    "@xmldom/xmldom": "npm:^0.8.8"
+    xmlbuilder: "npm:^15.1.1"
+  checksum: 10/0df06317ba12b59750219ac2cfd8d41bbce9d4abcab0f5bb3e66dcb5e922b6fb9a52ade985121ac7fdbcb334ed310cd4222d2a91371d93f8e3017785c8514b07
   languageName: node
   linkType: hard
 
@@ -5887,7 +5910,7 @@ __metadata:
     expo-notifications: "npm:~57.0.13"
     expo-screen-orientation: "npm:~58.0.4"
     expo-secure-store: "npm:~58.0.4"
-    expo-splash-screen: "npm:~57.0.7"
+    expo-splash-screen: "npm:~58.0.16"
     expo-sqlite: "npm:~57.0.1"
     expo-status-bar: "npm:~57.0.1"
     expo-store-review: "npm:58.0.3"
@@ -9724,16 +9747,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"expo-splash-screen@npm:~57.0.7":
-  version: 57.0.7
-  resolution: "expo-splash-screen@npm:57.0.7"
+"expo-splash-screen@npm:~58.0.16":
+  version: 58.0.16
+  resolution: "expo-splash-screen@npm:58.0.16"
   dependencies:
-    "@expo/config-plugins": "npm:~57.0.8"
-    "@expo/image-utils": "npm:^0.11.4"
+    "@expo/config-plugins": "npm:~58.0.15"
+    "@expo/image-utils": "npm:^0.12.7"
     xml2js: "npm:0.6.0"
   peerDependencies:
     expo: "*"
-  checksum: 10/e12f4beb486489f948dda9401f1e6503eea804c8fbded12a3131ca7dca938fa7d8ed6dc221674e69d5372a4c63a80c2b78c5eb3cc38d38f030b8ca93f3611afa
+  checksum: 10/4e191db29428ef69abb4f78ef92446cb8d51cb7df476d93f85b7afcc83215484cab3c8da78e97dd1925c7bbe91664de0ff1997af0d41dbed0c6796433efb6bcb
   languageName: node
   linkType: hard
 
